@@ -60,8 +60,5 @@ scanner checks all history reachable from the new tip, requiring a complete
 checkout. Missing PR bases, invalid revisions and shallow fallback checkouts
 remain failures. Scanner source and matched values are never published.
 
-Run the credential-free workflow regressions with:
-
-```sh
-python3 -m unittest discover -s tests -p test_secret_scan_history.py
-```
+The [shared scanner regression tests](https://github.com/tsilva/.github/blob/main/.github/scripts/test_secret_scanning.py)
+exercise scan scope and redaction with credential-free fixtures.
