@@ -37,3 +37,20 @@ The system has two main subsystems:
 - `AGENTPONG_REPOS_DIR` env var overrides default repo scan path
 - Agent config edits (Codex `notify`, Kimi `[[hooks]]`) use `# >>> agentpong >>>` / `# <<< agentpong <<<` marker blocks so uninstall can remove them cleanly
 - `gum` is optional: `src/style.sh` routes prompts through it when installed, plain-text fallback otherwise
+
+## Install Targets
+- Notification scripts (`notify.sh`, `focus-window.sh`, `pong.sh`, `style.sh`) install to `~/.claude/`.
+- Workspace and Alfred helper scripts install to `~/.config/aerospace/`; `config/aerospace.toml` installs to `~/.aerospace.toml`.
+- `alfred/cursor-project-switcher/` installs into the detected Alfred workflows folder.
+- `src/notify-listener.sh`, `src/notify-container.sh` and `config/com.agentpong.sandbox.plist.template` support claude-sandbox notifications over TCP port 19223.
+
+## Implementation Notes
+- AppleScript `AXRaise` and `cursor://`/`vscode://` URL schemes cannot switch macOS Spaces; AeroSpace workspaces can, so `focus-window.sh` exits with an error when AeroSpace is missing.
+- `list-all-repos.sh` scans `${AGENTPONG_REPOS_DIR:-$HOME/repos}`.
+
+## Development
+- Wrap install/uninstall file operations in `dry_aware_*` helpers, use `needs_update()` for idempotent copies, register reversible steps with `add_rollback()`, and use `section()`/`step()`/`success()` from `src/style.sh` for output.
+- Run `bash -n <script>` after editing shell scripts.
+- Manual checks: `./src/notify.sh "Test message"`, `./src/focus-window.sh "project-name"`, `./src/sort-workspaces.sh`, `./install.sh --dry-run`.
+- Keep `README.md` current; its supervisor-pattern narrative stays the lead story.
+- `CLAUDE.md` links to this file; edit only `AGENTS.md`.
