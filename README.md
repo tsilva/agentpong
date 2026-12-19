@@ -6,6 +6,10 @@
   <!-- repo-tagline:end -->
 </p>
 
+<p align="center">
+  <a href="https://github.com/tsilva/agentpong/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT license" /></a>
+</p>
+
 agentpong helps you supervise several coding agents on macOS. It organizes
 Cursor windows in AeroSpace workspaces and sends notifications when supported
 agents finish or need attention.
