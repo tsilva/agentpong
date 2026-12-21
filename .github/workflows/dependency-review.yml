@@ -1,0 +1,21 @@
+name: Dependency review
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: >-
+    dependency-review-${{ github.event_name }}-${{ github.event_name == 'pull_request' &&
+    github.run_attempt == 1 && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == 1 }}
+
+jobs:
+  dependency-review:
+    uses: tsilva/.github/.github/workflows/dependency-review.yml@0fe5660cbfb9aa3b9f701ea30fbdc08b6e043416
