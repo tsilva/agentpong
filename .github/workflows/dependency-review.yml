@@ -18,4 +18,4 @@ concurrency:
 
 jobs:
   dependency-review:
-    uses: tsilva/.github/.github/workflows/dependency-review.yml@0fe5660cbfb9aa3b9f701ea30fbdc08b6e043416
+    uses: tsilva/.github/.github/workflows/dependency-review.yml@13e95f41a078f108891f3950c62a08ec11ca48eb
